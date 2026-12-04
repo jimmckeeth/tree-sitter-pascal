@@ -198,7 +198,7 @@ function statements(trailing) {
 
 		[rn('caseCase'),    $ => seq(
 			field('label', $.caseLabel),
-			field('body', lastStatement($))
+			field('body', pp($,lastStatement($)))
 		)],
 
 		[rn('case'),        $ => prec(2,seq(
@@ -528,7 +528,7 @@ module.exports = grammar({
 			$.kNil, $.kTrue, $.kFalse
 		),
 		literalString:   $ => repeat1($._literalString),
-		_literalString:  $ => choice(/'[^']*'/, $.literalChar),
+		_literalString:  $ => choice(/'[^']*'/, $.literalChar, "''''"),
 		literalStringMultiline: $ => prec(10, seq(
 			"'''",
 			alias(repeat(choice(/[^']/, /'[^']/, /''[^']/)), $.stringContent),
@@ -607,11 +607,11 @@ module.exports = grammar({
 			repeat($.declVar)
 		),
 
-		declConsts:      $ => seq(
+		declConsts:      $ => pp($, seq(
 			optional($.kClass),
 			choice($.kConst, $.kResourcestring),
 			repeat($.declConst),
-		),
+		)),
 
 		declType:        $ => seq(
 			...enable_if(rtti, optional($.rttiAttributes)),
