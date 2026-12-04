@@ -14,7 +14,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 2
@@ -50,7 +50,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 4
@@ -64,7 +64,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 5
@@ -88,7 +88,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 6
@@ -104,7 +104,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 7
@@ -118,7 +118,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 8
@@ -162,7 +162,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 11
@@ -210,7 +210,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 14
@@ -224,7 +224,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 15
@@ -252,7 +252,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 17
@@ -290,7 +290,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 18
@@ -308,7 +308,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 19
@@ -446,7 +446,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 29
@@ -468,7 +468,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 30
@@ -500,7 +500,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 32
@@ -516,7 +516,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 33
@@ -574,7 +574,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 37
@@ -592,7 +592,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 38
@@ -634,7 +634,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 41
@@ -650,7 +650,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 42
@@ -682,7 +682,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 44
@@ -702,7 +702,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 45
@@ -718,7 +718,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 46
@@ -774,7 +774,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 49
@@ -812,7 +812,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 51
@@ -884,7 +884,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 56
@@ -900,7 +900,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 57
@@ -962,7 +962,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 61
@@ -1022,7 +1022,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 65
@@ -1058,7 +1058,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 67
@@ -1080,7 +1080,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 68
@@ -1100,7 +1100,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 69
@@ -1130,7 +1130,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 70
@@ -1146,7 +1146,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 71
@@ -1182,7 +1182,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 73
@@ -1252,7 +1252,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 78
@@ -1270,7 +1270,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 79
@@ -1330,7 +1330,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 83
@@ -1366,7 +1366,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 85
@@ -1386,7 +1386,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 86
@@ -1402,7 +1402,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 87
@@ -1416,7 +1416,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 88
@@ -1438,7 +1438,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 89
@@ -1456,7 +1456,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 90
@@ -1474,7 +1474,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 91
@@ -1492,7 +1492,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 92
@@ -1514,7 +1514,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 93
@@ -1540,7 +1540,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 94
@@ -1594,7 +1594,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 98
@@ -1636,7 +1636,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 101
@@ -1668,7 +1668,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 103
@@ -1688,7 +1688,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 104
@@ -1704,7 +1704,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 105
@@ -1732,7 +1732,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 107
@@ -1770,7 +1770,7 @@ begin
   {$endif}
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (pp) (pp) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (pp) (pp) (pp) (assignment (identifier) (kAssign) (literalNumber)) (pp) (ppInactive) (pp) (pp) (ppInactive) (pp) (pp) (kEnd))))
 
 ===
 Fuzzed Preprocessor 109

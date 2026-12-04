@@ -213,6 +213,8 @@
 ; -- Comments
 (comment)         @comment
 (pp)              @keyword
+; Fallback for editors without injection support; see injections.scm.
+(ppInactive)      @comment
 
 ; -- Type declaration
 

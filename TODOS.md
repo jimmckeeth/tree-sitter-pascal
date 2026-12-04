@@ -5,10 +5,9 @@ Based on the evolution outlined in `docs/Delphi-Grammar-Evolution.md`, here are 
 ## Missing Features (To Be Implemented)
 
 ### 1. Nested Preprocessor Directives
-*   **Status:** Missing
-*   **Description:** The current `pp` wrapper in `grammar.js` only supports a single level of `$ifdef` and treats directives as extra/whitespace tokens. A test case demonstrating the failure is in `test/corpus/preprocessor_nested.txt`.
-*   **Implementation Plan:**
-    *   Refactor the preprocessor support in `grammar.js` to allow for recursive/nested conditional directives. This may involve moving `$ifdef` from a JavaScript wrapper/extra to a structural grammar rule that can nest recursively within `_definition` and other block contexts.
+*   **Status:** Done (external scanner, `src/scanner.c`)
+*   **Description:** The first branch of each conditional is parsed; `{$ELSE}`/`{$ELSEIF}` branches become one `ppInactive` node, at any nesting depth. If the first branch holds only comments, the else branch is parsed instead. `queries/injections.scm` re-parses inactive code for highlighting. Replaces the single-level `pp()` wrapper (now disabled via `use_pp`).
+*   **Follow-up:** `test/fuzz-preprocessor.js`'s oracle still predicts both branches as parsed; update it to expect `(ppInactive)` before generating new preprocessor tests.
 
 ## Completed Features
 

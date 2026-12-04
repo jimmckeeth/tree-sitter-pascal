@@ -28,5 +28,5 @@ end;
     (pp)
     (block
       (kBegin)
-      (kEnd))
-    (pp)))
+      (kEnd)))
+  (pp))

@@ -41,12 +41,13 @@ See also [Delphi-tree-sitter bindings](https://github.com/jimmckeeth/delphi-tree
 - Binary Literals (Delphi 12)
 - Inline Variable & Constant Declarations (Delphi 10.3 / 12)
 - Case `otherwise` Keyword (Free Pascal / ISO Pascal)
-- Nested Preprocessor Directives
+- Conditional compilation (`{$IFDEF}`, `{$IF}`, `{$ELSE}`, `{$ELSEIF}`) at any nesting depth: the first branch is parsed and the other branches become a `ppInactive` node, so mutually exclusive branches never break the tree
 
 ## Tree-sitter features
 
 - Syntax highlighting (`queries/highlights.scm`)
 - Scopes (`queries/locals.scm`)
+- Inactive conditional code re-parsed for highlighting (`queries/injections.scm`)
 - Code navigation tags (`queries/tags.scm`): modules, classes, records, interfaces, methods, routines, properties and constants, plus call and type references. Try it with `tree-sitter tags <file.pas>`.
 
 ## Python Package

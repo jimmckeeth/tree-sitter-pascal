@@ -30,6 +30,7 @@ setup(
             sources=[
                 "bindings/python/tree_sitter_pascal/binding.c",
                 "src/parser.c",
+                "src/scanner.c",
             ],
             extra_compile_args=["-std=c11"] if system() != "Windows" else [],
             define_macros=[

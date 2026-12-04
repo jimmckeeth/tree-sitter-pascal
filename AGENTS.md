@@ -37,7 +37,7 @@ Output goes to `Libs/<platform>/`. For Win32/Win64, the script also copies DLLs 
 ~1,100 lines, ~305 rules. Key patterns:
 
 - **Feature flags** at the top (`rtti`, `lambda`, `fpc`, `delphi`, `objc`, `templates`, `use_pp`, `public_name`) control dialect-specific rule inclusion.
-- **Helper functions:** `op.infix/prefix/postfix(prio, ...)` for operator precedence; `delimited/delimited1(rule, sep)` for separator-delimited lists; `pp($, ...rule)` for optional `{$ifdef}...{$endif}` preprocessor wrapping (use sparingly — significant performance cost); `tr($, rule)` and `statements(trailing)` for trailing-semicolon variants (handles semicolon-sensitivity in `if/then/else`, `while/do`, etc.).
+- **Helper functions:** `op.infix/prefix/postfix(prio, ...)` for operator precedence; `delimited/delimited1(rule, sep)` for separator-delimited lists; `pp($, ...rule)` is the old single-level `{$ifdef}` wrapper, now disabled (`use_pp = false`) in favour of the external scanner; `tr($, rule)` and `statements(trailing)` for trailing-semicolon variants (handles semicolon-sensitivity in `if/then/else`, `while/do`, etc.).
 - **Root structure:** `root` → `program | library | unit | _definition`. Units have `interface`/`implementation`/`initialization`/`finalization` sections.
 - **Conflict resolution:** Explicit conflicts handle ambiguities like generics `<` vs comparison `<` (`exprTpl` vs `exprBinary`).
 
@@ -50,10 +50,15 @@ Tests use tree-sitter corpus format: test name, source code, separator (`---`), 
 
 The top-level node type is always `root`, not `program`.
 
+### External scanner (`src/scanner.c`)
+
+Handles conditional compilation. It produces `{$ELSE}`/`{$ELSEIF}` directives as `pp` (shared with the grammar's own `pp` rule, which lexes every other directive) and then one `ppInactive` token for the rest of the conditional, counting nested `{$IF...}`/`{$ENDIF}` and ignoring directive-like text in comments and strings. If the first branch contains only comments, the `{$IF...}` through `{$ELSE}` become one `pp` token so the else branch is parsed instead. All bindings compile `scanner.c` alongside `parser.c`.
+
 ### Queries (`queries/`)
 
 - `highlights.scm` — Syntax highlighting (345 lines); the section below `EVERYTHING BELOW THIS IS OF QUESTIONABLE VALUE` contains heuristic identifier-type inference.
 - `locals.scm` — Local variable scoping for navigation.
+- `injections.scm` — Re-parses `ppInactive` (inactive conditional branches) as Pascal for highlighting.
 - `tags.scm` — Code navigation tags (`@definition.*` / `@reference.*`). Covered by assertion tests in `test/tags/`, which `tree-sitter test` runs only after the corpus tests pass; use `tree-sitter test -i "<one corpus test>"` to run them on their own.
 
 ### Bindings (`bindings/`)

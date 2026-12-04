@@ -18,7 +18,9 @@ const objc        = true;
 // Support generic types.
 const templates   = delphi || fpc;
 // Try to support preprocessor better.
-const use_pp      = true;
+// Superseded by the external scanner (src/scanner.c), which parses the first
+// branch of each conditional and skips the rest; see pp() below.
+const use_pp      = false;
 
 // Helpers
 
@@ -269,7 +271,9 @@ function statements(trailing) {
 module.exports = grammar({
 	name: "pascal",
 
-	extras: $ => [$._space, $.comment, $.pp],
+	externals: $ => [$.pp, $.ppInactive],
+
+	extras: $ => [$._space, $.comment, $.pp, $.ppInactive],
 
 	word: $ => $.identifier,
 

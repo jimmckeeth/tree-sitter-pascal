@@ -4183,164 +4183,42 @@
       ]
     },
     "type": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "SEQ",
+          "type": "CHOICE",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "typeref"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declMetaClass"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declEnum"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSet"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declArray"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declFile"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declString"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declProcRef"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "PATTERN",
-                "value": "\\{\\$if[^}]*\\}",
-                "flags": "i"
-              },
-              "named": true,
-              "value": "pp"
+              "type": "SYMBOL",
+              "name": "typeref"
             },
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "typeref"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declMetaClass"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declEnum"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declSet"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declArray"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declFile"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declString"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "declProcRef"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "declMetaClass"
             },
             {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "\\{\\$else[^}]*\\}",
-                      "flags": "i"
-                    },
-                    "named": true,
-                    "value": "pp"
-                  },
-                  {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "typeref"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declMetaClass"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declEnum"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declSet"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declArray"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declFile"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declString"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "declProcRef"
-                      }
-                    ]
-                  }
-                ]
-              }
+              "type": "SYMBOL",
+              "name": "declEnum"
             },
             {
-              "type": "ALIAS",
-              "content": {
-                "type": "PATTERN",
-                "value": "\\{\\$end[^}]*\\}",
-                "flags": "i"
-              },
-              "named": true,
-              "value": "pp"
+              "type": "SYMBOL",
+              "name": "declSet"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declArray"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declFile"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declString"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "declProcRef"
             }
           ]
         }
@@ -5001,196 +4879,54 @@
           }
         },
         {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "local",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_definitions"
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
+              "type": "FIELD",
+              "name": "local",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_definitions"
+                  },
+                  {
+                    "type": "BLANK"
                   }
-                },
-                {
-                  "type": "FIELD",
-                  "name": "body",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "blockTr"
-                        },
-                        "named": true,
-                        "value": "block"
-                      },
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "asmTr"
-                        },
-                        "named": true,
-                        "value": "asm"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "STRING",
-                  "value": ";"
-                }
-              ]
+                ]
+              }
             },
             {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "PATTERN",
-                    "value": "\\{\\$if[^}]*\\}",
-                    "flags": "i"
+              "type": "FIELD",
+              "name": "body",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "blockTr"
+                    },
+                    "named": true,
+                    "value": "block"
                   },
-                  "named": true,
-                  "value": "pp"
-                },
-                {
-                  "type": "FIELD",
-                  "name": "local",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_definitions"
-                      },
-                      {
-                        "type": "BLANK"
-                      }
-                    ]
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "asmTr"
+                    },
+                    "named": true,
+                    "value": "asm"
                   }
-                },
-                {
-                  "type": "FIELD",
-                  "name": "body",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "blockTr"
-                        },
-                        "named": true,
-                        "value": "block"
-                      },
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "asmTr"
-                        },
-                        "named": true,
-                        "value": "asm"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "STRING",
-                  "value": ";"
-                },
-                {
-                  "type": "REPEAT",
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "PATTERN",
-                          "value": "\\{\\$else[^}]*\\}",
-                          "flags": "i"
-                        },
-                        "named": true,
-                        "value": "pp"
-                      },
-                      {
-                        "type": "FIELD",
-                        "name": "local",
-                        "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_definitions"
-                            },
-                            {
-                              "type": "BLANK"
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "type": "FIELD",
-                        "name": "body",
-                        "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "SYMBOL",
-                                "name": "blockTr"
-                              },
-                              "named": true,
-                              "value": "block"
-                            },
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "SYMBOL",
-                                "name": "asmTr"
-                              },
-                              "named": true,
-                              "value": "asm"
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "type": "STRING",
-                        "value": ";"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "PATTERN",
-                    "value": "\\{\\$end[^}]*\\}",
-                    "flags": "i"
-                  },
-                  "named": true,
-                  "value": "pp"
-                }
-              ]
+                ]
+              }
+            },
+            {
+              "type": "STRING",
+              "value": ";"
             }
           ]
         }
@@ -9928,6 +9664,10 @@
     {
       "type": "SYMBOL",
       "name": "pp"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "ppInactive"
     }
   ],
   "conflicts": [
@@ -9994,7 +9734,16 @@
     ]
   ],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "pp"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "ppInactive"
+    }
+  ],
   "inline": [],
   "supertypes": []
 }

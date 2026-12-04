@@ -3013,7 +3013,7 @@
     "named": true,
     "fields": {
       "body": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
@@ -3078,16 +3078,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "pp",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -8111,7 +8101,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -8140,10 +8130,6 @@
         },
         {
           "type": "declString",
-          "named": true
-        },
-        {
-          "type": "pp",
           "named": true
         },
         {
@@ -9593,6 +9579,10 @@
   },
   {
     "type": "pp",
+    "named": true
+  },
+  {
+    "type": "ppInactive",
     "named": true
   }
 ]

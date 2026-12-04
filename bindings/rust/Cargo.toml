@@ -13,6 +13,7 @@ include = [
   "../../LICENSE.md",
   "../../grammar.js",
   "../../queries/highlights.scm",
+  "../../queries/injections.scm",
   "../../queries/locals.scm",
   "../../queries/tags.scm",
   "../../src/*",

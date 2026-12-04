@@ -153,15 +153,19 @@ end;
 
 (root
   (defProc
-    (declProc (kProcedure) (identifier)
+    (declProc
+      (kProcedure)
+      (identifier)
       (declArgs
-        (declArg (identifier)
+        (declArg
+          (identifier)
+          (pp)
           (type
-            (pp)
-            (typeref (identifier))
-            (pp)
-            (typeref (identifier))
-            (pp)))))
+            (typeref
+              (identifier))))
+        (pp)
+        (ppInactive)
+        (pp)))
     (block
       (kBegin)
       (kEnd))))
@@ -187,17 +191,23 @@ end;
 
 (root
   (defProc
-    (declProc (kProcedure) (identifier))
+    (declProc
+      (kProcedure)
+      (identifier))
     (block
       (kBegin)
       (pp)
-      (if (kIf) (kTrue) (kThen)
-        (statement (exprCall (identifier) (exprArgs (literalString)))))
+      (if
+        (kIf)
+        (kTrue)
+        (kThen)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (literalString)))))
       (pp)
-      (while (kWhile) (kTrue) (kDo)
-        (statement (exprCall (identifier) (exprArgs (literalString)))))
-      (pp)
-      (statement (exprCall (identifier) (exprArgs (literalString))))
+      (ppInactive)
       (pp)
       (kEnd))))
 
@@ -218,16 +228,16 @@ end;
 
 (root
   (defProc
-    (declProc (kProcedure) (identifier))
+    (declProc
+      (kProcedure)
+      (identifier))
     (pp)
     (block
       (kBegin)
-      (kEnd))
-    (pp)
-    (block
-      (kBegin)
-      (kEnd))
-    (pp)))
+      (kEnd)))
+  (pp)
+  (ppInactive)
+  (pp))
 
 ===
 Preprocessor directives 6
@@ -242,22 +252,27 @@ type
 ---
 
 (root
-  (declVars (kVar)
-    (declVar (identifier)
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (pp)
       (type
-        (pp)
-        (typeref (identifier))
-        (pp)
-        (typeref (identifier))
-        (pp))))
-  (declTypes (kType)
+        (typeref
+          (identifier)))
+      (pp)
+      (ppInactive)
+      (pp)))
+  (declTypes
+    (kType)
     (declType
       (identifier)
       (kEq)
+      (pp)
       (type
-        (pp)
-        (typeref (identifier))
-        (pp)
-        (typeref (identifier))
-        (pp)))))
+        (typeref
+          (identifier)))
+      (pp)
+      (ppInactive)
+      (pp))))
 
