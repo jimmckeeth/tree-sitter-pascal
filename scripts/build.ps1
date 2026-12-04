@@ -22,6 +22,7 @@ $TsCoreSrc     = Join-Path $TsCoreDir 'lib\src\lib.c'
 $TsCoreInclude = Join-Path $TsCoreDir 'lib\include'
 $TsCoreSrcDir  = Join-Path $TsCoreDir 'lib\src'
 $PascalSrc     = Join-Path $TsPascalDir 'src\parser.c'
+$PascalScanner = Join-Path $TsPascalDir 'src\scanner.c'
 $PascalInclude = Join-Path $TsPascalDir 'src'
 
 if ($GrammarsCache -eq '') {
@@ -197,7 +198,7 @@ foreach ($plat in $Platforms) {
         & zig cc -shared -o $coreOut $TsCoreSrc "-I$TsCoreInclude" "-I$TsCoreSrcDir" -target $info.Target -O2 2>&1
         if ($LASTEXITCODE -ne 0) { $failed.Add("$plat/core"); continue }
         $pascalOut = Join-Path $outDir $info.Pascal
-        & zig cc -shared -o $pascalOut $PascalSrc "-I$PascalInclude" -target $info.Target -O2 2>&1
+        & zig cc -shared -o $pascalOut $PascalSrc $PascalScanner "-I$PascalInclude" -target $info.Target -O2 2>&1
         if ($LASTEXITCODE -ne 0) { $failed.Add("$plat/pascal"); continue }
         Write-Host "  OK" -ForegroundColor Green
     }
