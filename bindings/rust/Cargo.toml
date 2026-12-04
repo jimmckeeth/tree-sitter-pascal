@@ -1,7 +1,7 @@
 [package]
 name = "tree-sitter-pascal"
 description = "Pascal grammar for the tree-sitter parsing library"
-version = "0.11.0"
+version = "0.12.0"
 keywords = ["incremental", "parsing", "pascal", "delphi"]
 categories = ["parsing", "text-editors"]
 repository = "https://github.com/jimmckeeth/tree-sitter-pascal"
@@ -26,7 +26,7 @@ path = "lib.rs"
 tree-sitter-language = "0.1"
 
 [build-dependencies]
-cc = "1.0"
+cc = "1.2"
 
 [dev-dependencies]
-tree-sitter = "0.24"
+tree-sitter = "0.27"

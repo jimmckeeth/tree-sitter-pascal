@@ -6,7 +6,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' + 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kElse) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 2
@@ -16,7 +16,7 @@ begin
   S := 'normal string' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 3
@@ -36,7 +36,7 @@ begin
   S := '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalStringMultiline)) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalString)) (kEnd))))
 
 ===
 Fuzzed Multiline 5
@@ -46,7 +46,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else if True then '''   Indented content''' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 6
@@ -56,7 +56,7 @@ begin
   S := if True then '''Contains ''double quotes''''' else '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 7
@@ -66,7 +66,7 @@ begin
   S := '''Contains keywords: if then else begin end''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 8
@@ -86,7 +86,7 @@ begin
   S := if True then 'normal string' else 'normal string' + '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 10
@@ -96,7 +96,7 @@ begin
   S := '''   Indented content''' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 11
@@ -106,7 +106,7 @@ begin
   S := if True then '''Contains ''double quotes''''' + 'normal string' else '''Contains ''double quotes''''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kElse) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 12
@@ -116,7 +116,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 13
@@ -136,7 +136,7 @@ begin
   S := '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalStringMultiline (stringContent))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalString)) (kEnd))))
 
 ===
 Fuzzed Multiline 15
@@ -146,7 +146,7 @@ begin
   S := '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalStringMultiline (stringContent))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalString)) (kEnd))))
 
 ===
 Fuzzed Multiline 16
@@ -172,7 +172,7 @@ begin
   S := 'normal string' + 'normal string' + 'normal string' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 18
@@ -182,7 +182,7 @@ begin
   S := '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalStringMultiline (stringContent))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalString)) (kEnd))))
 
 ===
 Fuzzed Multiline 19
@@ -192,7 +192,7 @@ begin
   S := '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalStringMultiline (stringContent))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (literalString)) (kEnd))))
 
 ===
 Fuzzed Multiline 20
@@ -202,7 +202,7 @@ begin
   S := if True then 'normal string' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 21
@@ -212,7 +212,7 @@ begin
   S := if True then 'normal string' else '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 22
@@ -222,7 +222,7 @@ begin
   S := if True then '''   Indented content''' else '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 23
@@ -232,7 +232,7 @@ begin
   S := if True then '''Contains ''double quotes''''' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 24
@@ -242,7 +242,7 @@ begin
   S := if True then if True then 'normal string' else '''Contains ''double quotes''''' else '''''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent))) (kElse) (exprBinary (literalStringMultiline) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 25
@@ -258,7 +258,7 @@ Multiple newlines
 ''' + '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 26
@@ -268,7 +268,7 @@ begin
   S := if True then '''Contains ''double quotes''''' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 27
@@ -278,7 +278,7 @@ begin
   S := if True then 'normal string' else 'normal string' + if True then 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 28
@@ -288,7 +288,7 @@ begin
   S := '''''' + '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 29
@@ -298,7 +298,7 @@ begin
   S := if True then '''''' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 30
@@ -308,7 +308,7 @@ begin
   S := if True then 'normal string' else '''   Indented content''' + 'normal string' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent))) (kAdd) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 31
@@ -324,7 +324,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 32
@@ -350,7 +350,7 @@ begin
   S := if True then '''   Indented content''' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 34
@@ -360,7 +360,7 @@ begin
   S := if True then if True then 'normal string' else 'normal string' else if True then 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 35
@@ -370,7 +370,7 @@ begin
   S := if True then '''''' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 36
@@ -380,7 +380,7 @@ begin
   S := 'normal string' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 37
@@ -390,7 +390,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 38
@@ -400,7 +400,7 @@ begin
   S := '''Contains keywords: if then else begin end''' + 'normal string' + if True then 'normal string' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 39
@@ -410,7 +410,7 @@ begin
   S := 'normal string' + '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 40
@@ -436,7 +436,7 @@ begin
   S := if True then 'normal string' else 'normal string' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 42
@@ -446,7 +446,7 @@ begin
   S := if True then '''''' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 43
@@ -456,7 +456,7 @@ begin
   S := if True then '''Hello World''' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 44
@@ -466,7 +466,7 @@ begin
   S := 'normal string' + '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 45
@@ -476,7 +476,7 @@ begin
   S := if True then 'normal string' else '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 46
@@ -486,7 +486,7 @@ begin
   S := '''''' + 'normal string' + if True then 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 47
@@ -506,7 +506,7 @@ begin
   S := 'normal string' + 'normal string' + if True then 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 49
@@ -516,7 +516,7 @@ begin
   S := if True then 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 50
@@ -532,7 +532,7 @@ Multiple newlines
 ''' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 51
@@ -542,7 +542,7 @@ begin
   S := '''Contains ''double quotes''''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 52
@@ -558,7 +558,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 53
@@ -574,7 +574,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kElse) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))))) (kEnd))))
 
 ===
 Fuzzed Multiline 54
@@ -584,7 +584,7 @@ begin
   S := '''Contains ''double quotes''''' + '''   Indented content''' + '''''' + '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (exprBinary (literalStringMultiline) (kAdd) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 55
@@ -594,7 +594,7 @@ begin
   S := if True then if True then 'normal string' else 'normal string' else '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 56
@@ -620,7 +620,7 @@ begin
   S := if True then '''Contains ''double quotes''''' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 58
@@ -630,7 +630,7 @@ begin
   S := 'normal string' + 'normal string' + 'normal string' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 59
@@ -640,7 +640,7 @@ begin
   S := if True then '''Contains ''double quotes''''' else '''Contains ''double quotes''''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 60
@@ -650,7 +650,7 @@ begin
   S := '''''' + 'normal string' + if True then 'normal string' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 61
@@ -666,7 +666,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent))))) (kEnd))))
 
 ===
 Fuzzed Multiline 62
@@ -682,7 +682,7 @@ Multiple newlines
 ''' + ('normal string' + '''''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalStringMultiline))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 63
@@ -698,7 +698,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 64
@@ -708,7 +708,7 @@ begin
   S := if True then '''Hello World''' else '''   Indented content''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 65
@@ -718,7 +718,7 @@ begin
   S := '''Contains keywords: if then else begin end''' + 'normal string' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 66
@@ -728,7 +728,7 @@ begin
   S := if True then if True then 'normal string' else '''''' else if True then '''''' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 67
@@ -738,7 +738,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 68
@@ -748,7 +748,7 @@ begin
   S := if True then '''''' else if True then 'normal string' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 69
@@ -758,7 +758,7 @@ begin
   S := (if True then 'normal string' else 'normal string') + ('''Contains ''double quotes''''' + 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 70
@@ -784,7 +784,7 @@ begin
   S := '''Contains ''double quotes''''' + 'normal string' + (if True then '''   Indented content''' else 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 72
@@ -794,7 +794,7 @@ begin
   S := if True then 'normal string' + 'normal string' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 73
@@ -804,7 +804,7 @@ begin
   S := 'normal string' + '''Contains ''double quotes''''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 74
@@ -814,7 +814,7 @@ begin
   S := if True then '''Contains ''double quotes''''' + 'normal string' else if True then '''Hello World''' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 75
@@ -824,7 +824,7 @@ begin
   S := '''   Indented content''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 76
@@ -834,7 +834,7 @@ begin
   S := if True then '''''' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 77
@@ -844,7 +844,7 @@ begin
   S := '''Hello World''' + '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 78
@@ -854,7 +854,7 @@ begin
   S := '''   Indented content''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 79
@@ -864,7 +864,7 @@ begin
   S := if True then if True then 'normal string' else 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 80
@@ -890,7 +890,7 @@ begin
   S := if True then '''Hello World''' else '''''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprBinary (literalStringMultiline) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 82
@@ -906,7 +906,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 83
@@ -916,7 +916,7 @@ begin
   S := '''''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 84
@@ -926,7 +926,7 @@ begin
   S := if True then '''Hello World''' else '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 85
@@ -936,7 +936,7 @@ begin
   S := if True then '''   Indented content''' else if True then 'normal string' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 86
@@ -952,7 +952,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 87
@@ -962,7 +962,7 @@ begin
   S := '''   Indented content''' + '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 88
@@ -972,7 +972,7 @@ begin
   S := '''''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 89
@@ -982,7 +982,7 @@ begin
   S := '''Contains keywords: if then else begin end''' + '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 90
@@ -992,7 +992,7 @@ begin
   S := if True then 'normal string' + '''Hello World''' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 91
@@ -1002,7 +1002,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else 'normal string' + '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 92
@@ -1012,7 +1012,7 @@ begin
   S := '''''' + ('normal string' + 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 93
@@ -1022,7 +1022,7 @@ begin
   S := 'normal string' + 'normal string' + ('''Hello World''' + 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprParens (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 94
@@ -1032,7 +1032,7 @@ begin
   S := (if True then 'normal string' else '''Contains keywords: if then else begin end''') + (if True then 'normal string' else 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 95
@@ -1048,7 +1048,7 @@ Multiple newlines
 ''' + '''   Indented content''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 96
@@ -1058,7 +1058,7 @@ begin
   S := '''   Indented content''' + (if True then 'normal string' else 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 97
@@ -1068,7 +1068,7 @@ begin
   S := '''''' + '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 98
@@ -1078,7 +1078,7 @@ begin
   S := if True then '''Contains ''double quotes''''' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 99
@@ -1088,7 +1088,7 @@ begin
   S := '''Hello World''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 100
@@ -1098,7 +1098,7 @@ begin
   S := if True then if True then 'normal string' else '''   Indented content''' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent))) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 101
@@ -1108,7 +1108,7 @@ begin
   S := if True then 'normal string' + '''Hello World''' else '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent))) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 102
@@ -1118,7 +1118,7 @@ begin
   S := if True then '''Hello World''' else 'normal string' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 103
@@ -1128,7 +1128,7 @@ begin
   S := if True then if True then 'normal string' else '''''' else 'normal string' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline)) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 104
@@ -1138,7 +1138,7 @@ begin
   S := (if True then 'normal string' else '''Hello World''') + ('normal string' + 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 105
@@ -1148,7 +1148,7 @@ begin
   S := if True then '''Contains ''double quotes''''' + 'normal string' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 106
@@ -1158,7 +1158,7 @@ begin
   S := '''Hello World''' + '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 107
@@ -1174,7 +1174,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 108
@@ -1184,7 +1184,7 @@ begin
   S := '''''' + '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 109
@@ -1194,7 +1194,7 @@ begin
   S := if True then 'normal string' + 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 110
@@ -1210,7 +1210,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 111
@@ -1226,7 +1226,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 112
@@ -1252,7 +1252,7 @@ begin
   S := if True then 'normal string' + '''''' else 'normal string' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalStringMultiline)) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (exprBinary (literalString) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 114
@@ -1262,7 +1262,7 @@ begin
   S := 'normal string' + 'normal string' + '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 115
@@ -1272,7 +1272,7 @@ begin
   S := (if True then '''   Indented content''' else 'normal string') + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 116
@@ -1282,7 +1282,7 @@ begin
   S := '''Hello World''' + (if True then 'normal string' else 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 117
@@ -1298,7 +1298,7 @@ Multiple newlines
 ''' else '''Contains keywords: if then else begin end''' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 118
@@ -1308,7 +1308,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else if True then 'normal string' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 119
@@ -1318,7 +1318,7 @@ begin
   S := '''   Indented content''' + 'normal string' + ('normal string' + '''Hello World''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 120
@@ -1328,7 +1328,7 @@ begin
   S := '''Contains ''double quotes''''' + '''   Indented content''' + (if True then '''Contains keywords: if then else begin end''' else 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 121
@@ -1338,7 +1338,7 @@ begin
   S := '''''' + ('normal string' + '''   Indented content''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 122
@@ -1348,7 +1348,7 @@ begin
   S := if True then 'normal string' + 'normal string' else '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 123
@@ -1358,7 +1358,7 @@ begin
   S := if True then 'normal string' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 124
@@ -1374,7 +1374,7 @@ Multiple newlines
 ''' + '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 125
@@ -1384,7 +1384,7 @@ begin
   S := '''Contains keywords: if then else begin end''' + (if True then 'normal string' else '''Hello World''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 126
@@ -1394,7 +1394,7 @@ begin
   S := if True then '''Contains ''double quotes''''' else '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 127
@@ -1404,7 +1404,7 @@ begin
   S := '''Contains ''double quotes''''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 128
@@ -1414,7 +1414,7 @@ begin
   S := if True then '''   Indented content''' + 'normal string' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 129
@@ -1424,7 +1424,7 @@ begin
   S := (if True then 'normal string' else '''''') + ('normal string' + 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline))) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 130
@@ -1434,7 +1434,7 @@ begin
   S := if True then '''   Indented content''' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 131
@@ -1444,7 +1444,7 @@ begin
   S := '''Contains keywords: if then else begin end''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 132
@@ -1454,7 +1454,7 @@ begin
   S := '''Hello World''' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 133
@@ -1464,7 +1464,7 @@ begin
   S := '''Contains ''double quotes''''' + '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 134
@@ -1474,7 +1474,7 @@ begin
   S := if True then '''''' + 'normal string' else if True then 'normal string' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalStringMultiline) (kAdd) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 135
@@ -1484,7 +1484,7 @@ begin
   S := if True then 'normal string' + 'normal string' else '''Contains ''double quotes''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprBinary (literalString) (kAdd) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 136
@@ -1494,7 +1494,7 @@ begin
   S := if True then if True then 'normal string' else 'normal string' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 137
@@ -1504,7 +1504,7 @@ begin
   S := '''   Indented content''' + ('normal string' + 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 138
@@ -1514,7 +1514,7 @@ begin
   S := '''Hello World''' + '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 139
@@ -1524,7 +1524,7 @@ begin
   S := '''Contains keywords: if then else begin end''' + ('normal string' + 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprBinary (literalString) (kAdd) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 140
@@ -1534,7 +1534,7 @@ begin
   S := (if True then 'normal string' else 'normal string') + (if True then '''Contains keywords: if then else begin end''' else '''Contains ''double quotes''''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 141
@@ -1544,7 +1544,7 @@ begin
   S := '''   Indented content''' + '''   Indented content''' + '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent))) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 142
@@ -1554,7 +1554,7 @@ begin
   S := if True then if True then 'normal string' else '''Contains keywords: if then else begin end''' else '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent))) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 143
@@ -1570,7 +1570,7 @@ Multiple newlines
 ''' + 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 144
@@ -1580,7 +1580,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else '''   Indented content''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 145
@@ -1590,7 +1590,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 146
@@ -1600,7 +1600,7 @@ begin
   S := 'normal string' + 'normal string' + (if True then '''Hello World''' else '''Contains ''double quotes''''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalString) (kAdd) (literalString)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 147
@@ -1616,7 +1616,7 @@ Multiple newlines
 ''' else '''''' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 148
@@ -1626,7 +1626,7 @@ begin
   S := if True then if True then '''   Indented content''' else '''Contains ''double quotes''''' else if True then '''Contains ''double quotes''''' else '''Contains keywords: if then else begin end''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 149
@@ -1636,7 +1636,7 @@ begin
   S := (if True then 'normal string' else '''Hello World''') + (if True then 'normal string' else '''   Indented content''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 150
@@ -1646,7 +1646,7 @@ begin
   S := if True then if True then '''Hello World''' else '''Contains keywords: if then else begin end''' else if True then 'normal string' else 'normal string';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent))) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)))) (kEnd))))
 
 ===
 Fuzzed Multiline 151
@@ -1656,7 +1656,7 @@ begin
   S := if True then if True then 'normal string' else 'normal string' else '''Hello World''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString)) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 152
@@ -1666,7 +1666,7 @@ begin
   S := '''   Indented content''' + (if True then 'normal string' else '''''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 153
@@ -1682,7 +1682,7 @@ Multiple newlines
 ''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (literalStringMultiline (stringContent)))) (kEnd))))
 
 ===
 Fuzzed Multiline 154
@@ -1698,7 +1698,7 @@ Multiple newlines
 ''' else '''   Indented content''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalStringMultiline (stringContent)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (literalString) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 155
@@ -1708,7 +1708,7 @@ begin
   S := (if True then '''   Indented content''' else 'normal string') + (if True then '''''' else '''Contains ''double quotes''''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 156
@@ -1718,7 +1718,7 @@ begin
   S := if True then '''Contains keywords: if then else begin end''' else '''''';
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kEnd))))
 
 ===
 Fuzzed Multiline 157
@@ -1740,7 +1740,7 @@ Multiple newlines
 ''');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalStringMultiline (stringContent)) (kElse) (literalStringMultiline (stringContent)))))) (kEnd))))
 
 ===
 Fuzzed Multiline 158
@@ -1778,7 +1778,7 @@ Multiple newlines
 ''' + '''''' + (if True then 'normal string' else 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalStringMultiline)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprBinary (literalStringMultiline (stringContent)) (kAdd) (literalString)) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 
 ===
 Fuzzed Multiline 160
@@ -1788,5 +1788,5 @@ begin
   S := (if True then 'normal string' else '''Contains ''double quotes''''') + (if True then 'normal string' else 'normal string');
 end;
 ---
-(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalStringMultiline (stringContent)))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
+(root (defProc (declProc (kProcedure) (identifier)) (block (kBegin) (assignment (identifier) (kAssign) (exprBinary (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))) (kAdd) (exprParens (exprIf (kIf) (kTrue) (kThen) (literalString) (kElse) (literalString))))) (kEnd))))
 

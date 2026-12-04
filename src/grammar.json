@@ -4682,8 +4682,20 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
-            "value": "'''"
+            "type": "TOKEN",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "'''"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[ \\t]*\\r?\\n"
+                }
+              ]
+            }
           },
           {
             "type": "ALIAS",
@@ -9745,5 +9757,6 @@
     }
   ],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }

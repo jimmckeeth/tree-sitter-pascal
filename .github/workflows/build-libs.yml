@@ -157,9 +157,6 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Setup emscripten
-        uses: mymindstorm/setup-emsdk@v14
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -175,12 +172,18 @@ jobs:
         run: |
           .\scripts\build.ps1 -Platforms WASM
 
-      - name: Download tree-sitter core WASM
+      # tree-sitter-cli 0.26+ builds the grammar wasm with wasi-sdk, which it
+      # downloads itself, so emscripten is no longer needed. The core runtime
+      # wasm is no longer a release asset either; take it from the matching
+      # web-tree-sitter npm package (still published here as tree-sitter.wasm).
+      - name: Fetch tree-sitter core WASM
         run: |
           TS_VERSION=$(node -p "require('./bindings/node/node_modules/tree-sitter-cli/package.json').version")
-          echo "Downloading tree-sitter.wasm v${TS_VERSION}"
-          curl -fL "https://github.com/tree-sitter/tree-sitter/releases/download/v${TS_VERSION}/tree-sitter.wasm" \
-            -o Libs/WASM/tree-sitter.wasm
+          echo "Fetching web-tree-sitter.wasm v${TS_VERSION}"
+          TMP=$(mktemp -d)
+          npm pack "web-tree-sitter@${TS_VERSION}" --pack-destination "$TMP"
+          tar -xzf "$TMP"/web-tree-sitter-*.tgz -C "$TMP" package/web-tree-sitter.wasm
+          cp "$TMP/package/web-tree-sitter.wasm" Libs/WASM/tree-sitter.wasm
 
       - name: Upload WASM artifacts
         uses: actions/upload-artifact@v4

@@ -17,7 +17,7 @@ npx tree-sitter parse <file>        # Parse a specific Pascal file
 npx tree-sitter highlight <file>    # Debug syntax highlighting
 ```
 
-**Prerequisites:** Node.js 20+, npm, C/C++ compiler. Run `npm install` in `bindings/node/` first to get `tree-sitter-cli`. Run `.\scripts\ensure-prereq.ps1` to check for Zig and Emscripten (needed for DLL/WASM builds).
+**Prerequisites:** Node.js 20+, npm, C/C++ compiler. Run `npm install` in `bindings/node/` first to get `tree-sitter-cli`. Run `.\scripts\ensure-prereq.ps1` to check for Zig (needed for DLL builds). WASM builds need no extra toolchain: `tree-sitter build --wasm` (CLI 0.26+) downloads wasi-sdk itself.
 
 ### Building Native DLLs and WASM
 

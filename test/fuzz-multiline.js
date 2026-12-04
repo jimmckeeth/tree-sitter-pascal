@@ -40,8 +40,11 @@ function genMultilineWithOracle() {
 
     const content = contents[Math.floor(Math.random() * contents.length)];
     const code = `'''${content}'''`;
-    const expected = content === ""
-        ? `(literalStringMultiline)`
+    // Delphi only treats ''' as a multi-line opener when the rest of the line
+    // is blank. Otherwise '''abc''' is an ordinary string whose doubled quotes
+    // are escapes (its value is 'abc'), and '''''' holds two quote characters.
+    const expected = !content.startsWith("\n")
+        ? `(literalString)`
         : `(literalStringMultiline (stringContent))`;
 
     return { code, expected };

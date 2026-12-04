@@ -534,7 +534,9 @@ module.exports = grammar({
 		literalString:   $ => repeat1($._literalString),
 		_literalString:  $ => choice(/'[^']*'/, $.literalChar),
 		literalStringMultiline: $ => prec(10, seq(
-			"'''",
+			// Delphi 12: the opening ''' must end its line. Requiring the line
+			// break keeps '''' (a string holding one quote) an ordinary string.
+			token(seq("'''", /[ \t]*\r?\n/)),
 			alias(repeat(choice(/[^']/, /'[^']/, /''[^']/)), $.stringContent),
 			"'''"
 		)),

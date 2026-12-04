@@ -177,9 +177,14 @@ locate the line, one to compute the column offset.
 
 ## 7. ABI version
 
-This grammar compiles at ABI version **14** (tree-sitter CLI targeting
-ABI 14). The tree-sitter 0.24 runtime declares a compatible range of
-`[13..15]`. Version 14 falls cleanly within that range.
+This grammar compiles at ABI version **15** (tree-sitter CLI 0.27, since
+grammar 0.12.0; earlier releases were ABI 14). The release ships the
+tree-sitter 0.27 core, which accepts `[13..15]`. A 0.24 core also accepts
+ABI 15, so an older core DLL still loads the new grammar.
+
+Since tree-sitter 0.25 the version function is `ts_language_abi_version`;
+0.27 removed the old `ts_language_version` export. Bind the new name and fall
+back to the old one, as `TreeSitter.Loader.pas` does.
 
 Validate this at startup before any parse operation:
 

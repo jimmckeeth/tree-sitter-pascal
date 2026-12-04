@@ -95,9 +95,9 @@ Using a [fuzzy diabolical testing](#diabolical-testing) process to produce more 
 | [Internal Helpers](docs/rules.md#internal-helpers)                   |   26    |    0    |    26    |      0      |    0     |    0    |
 | [Keywords & Terminals](docs/rules.md#keywords-terminals)             |   163   |   112   |    51    |    2758     |   2758   |    0    |
 | [Literals](docs/rules.md#literals)                                   |    7    |    6    |    1     |    1717     |   1717   |    0    |
-| [Other](docs/rules.md#other)                                         |   12    |    5    |    7     |    2759     |   2759   |    0    |
+| [Other](docs/rules.md#other)                                         |   13    |    5    |    8     |    2759     |   2759   |    0    |
 | [Statements](docs/rules.md#statements)                               |   24    |   23    |    1     |    2655     |   2655   |    0    |
-| **TOTAL**                                                            | **305** | **208** |  **97**  |  **2760**   | **2760** |  **0**  |
+| **TOTAL**                                                            | **306** | **208** |  **98**  |  **2760**   | **2760** |  **0**  |
 
 <!-- TEST_SUMMARY_END -->
 

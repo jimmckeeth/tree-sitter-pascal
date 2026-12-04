@@ -28,3 +28,4 @@ tmp/
 *.webc
 .claude/settings.local.json
 pascal.dll
+target/

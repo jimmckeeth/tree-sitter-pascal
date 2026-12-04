@@ -174,7 +174,11 @@ Delphi 12 Multi-line Strings Whitespace Atrocities
 procedure Test3;
 begin
   S := '''''';
-  S := ''' He said 'Hello' ''';
+  S := '''';
+  S := ''' He said ''Hello'' ''';
+  S := '''   
+    He said 'Hello'
+    ''';
 end;
 ---
 
@@ -188,7 +192,15 @@ end;
       (assignment
         (identifier)
         (kAssign)
-        (literalStringMultiline))
+        (literalString))
+      (assignment
+        (identifier)
+        (kAssign)
+        (literalString))
+      (assignment
+        (identifier)
+        (kAssign)
+        (literalString))
       (assignment
         (identifier)
         (kAssign)
