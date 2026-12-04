@@ -45,8 +45,9 @@ See also [Delphi-tree-sitter bindings](https://github.com/jimmckeeth/delphi-tree
 
 ## Tree-sitter features
 
-- Syntax highlighting
-- Scopes
+- Syntax highlighting (`queries/highlights.scm`)
+- Scopes (`queries/locals.scm`)
+- Code navigation tags (`queries/tags.scm`): modules, classes, records, interfaces, methods, routines, properties and constants, plus call and type references. Try it with `tree-sitter tags <file.pas>`.
 
 ## Python Package
 

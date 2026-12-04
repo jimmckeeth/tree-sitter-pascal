@@ -54,6 +54,7 @@ The top-level node type is always `root`, not `program`.
 
 - `highlights.scm` — Syntax highlighting (345 lines); the section below `EVERYTHING BELOW THIS IS OF QUESTIONABLE VALUE` contains heuristic identifier-type inference.
 - `locals.scm` — Local variable scoping for navigation.
+- `tags.scm` — Code navigation tags (`@definition.*` / `@reference.*`). Covered by assertion tests in `test/tags/`, which `tree-sitter test` runs only after the corpus tests pass; use `tree-sitter test -i "<one corpus test>"` to run them on their own.
 
 ### Bindings (`bindings/`)
 

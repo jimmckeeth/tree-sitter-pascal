@@ -4,9 +4,17 @@
   "description": "Tree sitter grammar for Pascal (Delphi, Freepascal)",
   "main": "index.js",
   "types": "index.d.ts",
-  "repository": null,
-  "author": "Benjamin Gray",
-  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jimmckeeth/tree-sitter-pascal.git"
+  },
+  "author": "Jim McKeeth",
+  "contributors": [
+    "Philip Zander",
+    "Benjamin Gray",
+    "Warren Postma"
+  ],
+  "license": "AGPL-3.0-only",
   "devDependencies": {
     "prebuildify": "^6.0.1",
     "tree-sitter-cli": "^0.24.5"
